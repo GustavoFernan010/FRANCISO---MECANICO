@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Francisco IA — Consultor de Veículos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo-mark" aria-hidden="true">
+        <img src="assets/logo.png" alt="" onerror="this.style.display='none'">
+        <span class="logo-fallback">F</span>
+      </div>
+      <div>
+        <h1>Francisco</h1>
+        <p class="eyebrow">Consultor de Veículos &middot; IA</p>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="apiKey">Chave da API (OpenRouter)</label>
+      <input type="password" id="apiKey" placeholder="sk-or-v1-...">
+      <p class="hint">Fica salva só neste navegador. Nunca é enviada a mais ninguém além da OpenRouter.</p>
+    </div>
+
+    <div class="field">
+      <label for="modelSelect">Modelo de IA</label>
+      <select id="modelSelect"></select>
+    </div>
+
+    <div class="field">
+      <label for="systemPrompt">Prompt do sistema (persona)</label>
+      <textarea id="systemPrompt" spellcheck="false"></textarea>
+      <div class="field-actions">
+        <button id="savePrompt" class="btn-ghost">Salvar</button>
+        <button id="resetPrompt" class="btn-ghost">Restaurar padrão</button>
+      </div>
+    </div>
+
+    <footer class="sidebar-foot">
+      <span>OpenRouter &middot; Netlify &middot; demonstração</span>
+    </footer>
+  </aside>
+
+  <!-- CHAT -->
+  <main class="chat">
+    <header class="chat-header">
+      <div class="dash-light" id="statusLight" aria-hidden="true"></div>
+      <div>
+        <h2>Consultoria com Francisco</h2>
+        <p>Encontre o veículo ideal para o seu perfil e orçamento.</p>
+      </div>
+    </header>
+
+    <div class="messages" id="chatMessages" aria-live="polite">
+      <div class="message agent">Olá! Eu sou o Francisco, consultor de veículos. Me conta um pouco sobre o que você está procurando: é pro seu uso pessoal, família, trabalho com aplicativo? Assim já consigo te ajudar melhor.</div>
+      <div class="typing" id="typingIndicator">Francisco está digitando…</div>
+    </div>
+
+    <div class="chat-input-area">
+      <input type="text" id="userInput" placeholder="Digite sua mensagem aqui..." onkeypress="handleKeyPress(event)">
+      <button onclick="sendMessage()">Enviar</button>
+    </div>
+  </main>
+
+</div>
+
+<script src="config.js"></script>
+<script src="prompt.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
